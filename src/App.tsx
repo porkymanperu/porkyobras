@@ -1,5 +1,4 @@
-import { useState, useEffect } from 'react'
-import { useKV } from '@github/spark/hooks'
+import { useState } from 'react'
 import { Toaster } from 'sonner'
 import { Header } from '@/components/Header'
 import { FilterBar } from '@/components/FilterBar'
@@ -12,38 +11,11 @@ import type { Obra, TipoObra } from '@/lib/types'
 import { OBRAS_SEED } from '@/lib/seed-data'
 
 function App() {
-  const [obras, setObras] = useKV<Obra[]>('obras', OBRAS_SEED)
+  const [obras] = useState<Obra[]>(OBRAS_SEED)
   const [selectedType, setSelectedType] = useState<TipoObra | 'todas'>('todas')
   const [selectedObra, setSelectedObra] = useState<Obra | null>(null)
   const [isDetailOpen, setIsDetailOpen] = useState(false)
   const [isShareSheetOpen, setIsShareSheetOpen] = useState(false)
-
-  useEffect(() => {
-    const needsUpdate = !obras || 
-      obras.length !== 52 || 
-      obras.some(obra => !obra.fecha_foto_actual && !obra.fecha_foto_anterior)
-    
-    if (needsUpdate) {
-      const obrasWithDates = OBRAS_SEED.map((obra) => {
-        const baseDate = new Date(obra.created_at)
-        const daysOffset = Math.floor(Math.random() * 50) + 15
-        const daysAnterior = Math.floor(Math.random() * 25) + 10
-        
-        const fechaAnterior = new Date(baseDate)
-        fechaAnterior.setDate(fechaAnterior.getDate() + daysAnterior)
-        
-        const fechaActual = new Date(baseDate)
-        fechaActual.setDate(fechaActual.getDate() + daysOffset)
-        
-        return {
-          ...obra,
-          fecha_foto_anterior: obra.foto_anterior_url ? fechaAnterior.toISOString().split('T')[0] : null,
-          fecha_foto_actual: obra.foto_actual_url ? fechaActual.toISOString().split('T')[0] : null,
-        }
-      })
-      setObras(obrasWithDates as Obra[])
-    }
-  }, [obras, setObras])
 
   const obrasData = obras || []
   const filteredObras = selectedType === 'todas' 
