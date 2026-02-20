@@ -58,11 +58,19 @@ function MapUpdater({ obras }: { obras: Obra[] }) {
 export function MapView({ obras, onMarkerClick }: MapViewProps) {
   const defaultCenter: [number, number] = [-12.0464, -77.0428]
   const defaultZoom = 11
+  const iconCacheRef = useRef<Map<TipoObra, ReturnType<typeof createCustomIcon>>>(new Map())
+
+  const getOrCreateIcon = (tipoObra: TipoObra) => {
+    if (!iconCacheRef.current.has(tipoObra)) {
+      iconCacheRef.current.set(tipoObra, createCustomIcon(tipoObra))
+    }
+    return iconCacheRef.current.get(tipoObra)!
+  }
 
   const markers = useMemo(() => {
     return obras.map((obra) => ({
       ...obra,
-      icon: createCustomIcon(obra.tipo_obra)
+      icon: getOrCreateIcon(obra.tipo_obra)
     }))
   }, [obras])
 

@@ -1,6 +1,6 @@
 import type { TipoObra } from '@/lib/types'
 import { TIPO_OBRA_STATS } from '@/lib/constants'
-import { ChartBar } from '@phosphor-icons/react'
+import { ChartBar } from '@phosphor-icons/react/dist/icons/ChartBar'
 
 interface StatsBarProps {
   selectedType: TipoObra | 'todas'
