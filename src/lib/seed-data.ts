@@ -1,10 +1,12 @@
 import type { Obra } from './types'
 
-export const OBRAS_SEED: any[] = [
+// EJEMPLOS DE PRUEBA - Uno por cada categoría de tipo_obra
+// Reemplazar estos ejemplos conforme se agreguen datos reales
+export const OBRAS_SEED: Obra[] = [
   {
     id: '1',
-    nombre: 'Puente Bella Unión - Miraflores',
-    descripcion: 'Construcción de moderno puente vehicular que conectará la Costa Verde con el Malecón de Miraflores, reduciendo el tiempo de viaje en 15 minutos. Incluye carriles exclusivos para transporte público y ciclovías.',
+    nombre: '[EJEMPLO] Puente Bella Unión - Miraflores',
+    descripcion: 'Construcción de moderno puente vehicular que conectará la Costa Verde con el Malecón de Miraflores, reduciendo el tiempo de viaje en 15 minutos. Incluye carriles exclusivos para transporte público y ciclovías.\n\n⚠️ ESTO ES UN EJEMPLO DE PRUEBA - Reemplazar cuando haya data real disponible.',
     ubicacion_lat: -12.1203,
     ubicacion_lng: -77.0322,
     ubicacion_texto: 'Miraflores, Malecón de la Reserva',
@@ -20,8 +22,8 @@ export const OBRAS_SEED: any[] = [
   },
   {
     id: '2',
-    nombre: 'Sistema de Agua Potable Villa El Salvador',
-    descripcion: 'Instalación de red de tuberías y tanques elevados para garantizar agua potable 24/7 a más de 50,000 familias del distrito.',
+    nombre: '[EJEMPLO] Sistema de Agua Potable Villa El Salvador',
+    descripcion: 'Instalación de red de tuberías y tanques elevados para garantizar agua potable 24/7 a más de 50,000 familias del distrito.\n\n⚠️ ESTO ES UN EJEMPLO DE PRUEBA - Reemplazar cuando haya data real disponible.',
     ubicacion_lat: -12.2122,
     ubicacion_lng: -76.9391,
     ubicacion_texto: 'Villa El Salvador, Sector 3',
@@ -37,38 +39,38 @@ export const OBRAS_SEED: any[] = [
   },
   {
     id: '3',
-    nombre: 'Hospital de la Solidaridad SJM',
-    descripcion: 'Centro médico de atención primaria con 8 consultorios, sala de emergencias, farmacia y laboratorio. Atenderá a más de 200 pacientes diarios.',
-    ubicacion_lat: -12.1622,
-    ubicacion_lng: -76.9781,
-    ubicacion_texto: 'San Juan de Miraflores, Av. Los Héroes',
+    nombre: '[EJEMPLO] Hospital de la Solidaridad VMT',
+    descripcion: 'Centro de salud equipado con tomógrafo, rayos X digital y 12 consultorios especializados para Villa María del Triunfo.\n\n⚠️ ESTO ES UN EJEMPLO DE PRUEBA - Reemplazar cuando haya data real disponible.',
+    ubicacion_lat: -12.1953,
+    ubicacion_lng: -76.9414,
+    ubicacion_texto: 'Villa María del Triunfo, José Carlos Mariátegui',
     tipo_obra: 'hospitales_solidaridad',
-    foto_actual_url: 'https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?w=800',
-    foto_anterior_url: 'https://images.unsplash.com/photo-1632833239869-a37e3a5806d2?w=800',
-    link_mas_info: null,
-    estado: 'adjudicado',
-    created_at: '2024-01-20T09:30:00Z',
-    updated_at: '2024-02-28T11:00:00Z'
+    foto_actual_url: 'https://images.unsplash.com/photo-1587351021759-3e566b6af7cc?w=800',
+    foto_anterior_url: 'https://images.unsplash.com/photo-1538108149393-fbbd81895907?w=800',
+    link_mas_info: 'https://www.gob.pe/minsa',
+    estado: 'en_ejecucion',
+    created_at: '2024-02-20T10:00:00Z',
+    updated_at: '2024-03-25T16:00:00Z'
   },
   {
     id: '4',
-    nombre: 'Cocina Comunitaria Ate Vitarte',
-    descripcion: 'Equipamiento completo de cocina comunitaria con ollas industriales, refrigeradoras y mobiliario para preparar 500 raciones diarias.',
-    ubicacion_lat: -12.0489,
-    ubicacion_lng: -76.9361,
-    ubicacion_texto: 'Ate Vitarte, Zona Industrial',
+    nombre: '[EJEMPLO] Cocina Comunitaria Los Olivos',
+    descripcion: 'Infraestructura y equipamiento completo para cocina comunitaria. Incluye cocinas industriales de 6 hornillas, mesas de acero inoxidable y vajilla para 400 personas.\n\n⚠️ ESTO ES UN EJEMPLO DE PRUEBA - Reemplazar cuando haya data real disponible.',
+    ubicacion_lat: -11.9689,
+    ubicacion_lng: -77.0706,
+    ubicacion_texto: 'Los Olivos, Pro Urb. Las Palmeras',
     tipo_obra: 'ollas_comunes',
-    foto_actual_url: null,
-    foto_anterior_url: 'https://images.unsplash.com/photo-1588854337115-1c67d9247e4d?w=800',
+    foto_actual_url: 'https://images.unsplash.com/photo-1556910103-1c02745aae4d?w=800',
+    foto_anterior_url: 'https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=800',
     link_mas_info: 'https://www.gob.pe/midis',
     estado: 'ejecutado',
-    created_at: '2023-11-10T07:00:00Z',
-    updated_at: '2024-01-05T13:20:00Z'
+    created_at: '2024-02-05T08:00:00Z',
+    updated_at: '2024-03-12T14:20:00Z'
   },
   {
     id: '5',
-    nombre: 'Dotación Motos Policiales Callao',
-    descripcion: 'Entrega de 50 motocicletas BMW F850 GS a la Policía Nacional para patrullaje rápido en zonas de alta delincuencia.',
+    nombre: '[EJEMPLO] Dotación Motos Policiales Callao',
+    descripcion: 'Entrega de 50 motocicletas BMW F850 GS a la Policía Nacional para patrullaje rápido en zonas de alta delincuencia.\n\n⚠️ ESTO ES UN EJEMPLO DE PRUEBA - Reemplazar cuando haya data real disponible.',
     ubicacion_lat: -12.0556,
     ubicacion_lng: -77.1189,
     ubicacion_texto: 'Callao, Comisaría Bellavista',
@@ -79,39 +81,8 @@ export const OBRAS_SEED: any[] = [
     estado: 'ejecutado',
     created_at: '2024-01-05T10:00:00Z',
     updated_at: '2024-02-14T09:00:00Z'
-  },
-  {
-    id: '6',
-    nombre: 'Restauración Plaza San Martín',
-    descripcion: 'Recuperación de monumentos históricos, renovación de jardines, instalación de iluminación LED artística y mejora de veredas en la emblemática Plaza San Martín.',
-    ubicacion_lat: -12.0464,
-    ubicacion_lng: -77.0336,
-    ubicacion_texto: 'Cercado de Lima, Plaza San Martín',
-    tipo_obra: 'centro_historico',
-    foto_actual_url: 'https://images.unsplash.com/photo-1583422409516-2895a77efded?w=800',
-    foto_anterior_url: 'https://images.unsplash.com/photo-1571847028000-1c725f4dfb15?w=800',
-    link_mas_info: 'https://www.gob.pe/cultura',
-    estado: 'en_ejecucion',
-    created_at: '2024-02-10T08:30:00Z',
-    updated_at: '2024-03-20T15:10:00Z'
-  },
-  {
-    id: '7',
-    nombre: 'Eliminación Peaje Puente Piedra',
-    descripcion: 'Anulación del cobro de peaje en el acceso norte de Lima, beneficiando a más de 100,000 conductores diarios. Inversión compensatoria para mantenimiento vial.',
-    ubicacion_lat: -11.9089,
-    ubicacion_lng: -77.0731,
-    ubicacion_texto: 'Puente Piedra, Panamericana Norte km 28',
-    tipo_obra: 'anulacion_peajes',
-    foto_actual_url: null,
-    foto_anterior_url: 'https://images.unsplash.com/photo-1566933293069-b55c7f326dd4?w=800',
-    link_mas_info: 'https://www.gob.pe/mtc',
-    estado: 'ejecutado',
-    created_at: '2023-12-20T06:00:00Z',
-    updated_at: '2024-01-15T12:00:00Z'
-  },
-  {
-    id: '8',
+  }
+]
     nombre: 'Pavimentación Av. Túpac Amaru',
     descripcion: 'Repavimentación completa de 8 km de la Av. Túpac Amaru con asfalto de alta resistencia, señalización horizontal y vertical, y renovación de veredas.',
     ubicacion_lat: -12.0022,
