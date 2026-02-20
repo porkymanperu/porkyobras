@@ -1,4 +1,4 @@
-import { useState, useRef, useEffect } from 'react'
+import { useState, useRef, useEffect, useCallback } from 'react'
 import { Button } from '@/components/ui/button'
 import { motion } from 'framer-motion'
 
@@ -15,42 +15,63 @@ export function BeforeAfterSlider({ beforeImage, afterImage, altText, beforeDate
   const [isDragging, setIsDragging] = useState(false)
   const [containerWidth, setContainerWidth] = useState(0)
   const containerRef = useRef<HTMLDivElement>(null)
+  const rafRef = useRef<number | null>(null)
+  const isDraggingRef = useRef(false)
 
-  const handleMove = (clientX: number) => {
+  const handleMove = useCallback((clientX: number) => {
     if (!containerRef.current) return
     
     const rect = containerRef.current.getBoundingClientRect()
     const x = clientX - rect.left
     const percentage = Math.max(0, Math.min(100, (x / rect.width) * 100))
     setSliderPosition(percentage)
-  }
+  }, [])
 
-  const handleMouseDown = () => setIsDragging(true)
+  const handleMouseDown = useCallback(() => {
+    isDraggingRef.current = true
+    setIsDragging(true)
+  }, [])
   
-  const handleMouseMove = (e: MouseEvent) => {
-    if (isDragging) {
+  const handleMouseMove = useCallback((e: MouseEvent) => {
+    if (!isDraggingRef.current) return
+    
+    // Cancel previous RAF if exists to avoid queuing multiple frames
+    if (rafRef.current) cancelAnimationFrame(rafRef.current)
+    
+    // Schedule move on next animation frame for 60 FPS throttling
+    rafRef.current = requestAnimationFrame(() => {
       handleMove(e.clientX)
+    })
+  }, [handleMove])
+
+  const handleMouseUp = useCallback(() => {
+    isDraggingRef.current = false
+    setIsDragging(false)
+    if (rafRef.current) {
+      cancelAnimationFrame(rafRef.current)
+      rafRef.current = null
     }
-  }
+  }, [])
 
-  const handleMouseUp = () => setIsDragging(false)
-
-  const handleTouchMove = (e: React.TouchEvent<HTMLDivElement>) => {
+  const handleTouchMove = useCallback((e: React.TouchEvent<HTMLDivElement>) => {
     if (e.touches.length > 0) {
       handleMove(e.touches[0].clientX)
     }
-  }
+  }, [handleMove])
 
   useEffect(() => {
     if (isDragging) {
-      document.addEventListener('mousemove', handleMouseMove)
+      document.addEventListener('mousemove', handleMouseMove, { passive: true })
       document.addEventListener('mouseup', handleMouseUp)
       return () => {
         document.removeEventListener('mousemove', handleMouseMove)
         document.removeEventListener('mouseup', handleMouseUp)
+        if (rafRef.current) {
+          cancelAnimationFrame(rafRef.current)
+        }
       }
     }
-  }, [isDragging])
+  }, [isDragging, handleMouseMove, handleMouseUp])
 
   useEffect(() => {
     const updateWidth = () => {
