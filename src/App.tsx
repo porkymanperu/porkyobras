@@ -1,14 +1,16 @@
-import { useState } from 'react'
+import { useState, lazy, Suspense } from 'react'
 import { Toaster } from 'sonner'
 import { Header } from '@/components/Header'
 import { FilterBar } from '@/components/FilterBar'
 import { StatsBar } from '@/components/StatsBar'
 import { MapView } from '@/components/MapView'
-import { ObraDetail } from '@/components/ObraDetail'
 import { ShareFAB } from '@/components/ShareFAB'
-import { ShareSheet } from '@/components/ShareSheet'
 import type { Obra, TipoObra } from '@/lib/types'
 import { OBRAS_SEED } from '@/lib/seed-data'
+
+// Lazy-loaded components for better initial bundle size
+const ObraDetail = lazy(() => import('@/components/ObraDetail').then(m => ({ default: m.ObraDetail })))
+const ShareSheet = lazy(() => import('@/components/ShareSheet').then(m => ({ default: m.ShareSheet })))
 
 function App() {
   const [obras] = useState<Obra[]>(OBRAS_SEED)
@@ -47,18 +49,22 @@ function App() {
           <MapView obras={filteredObras} onMarkerClick={handleMarkerClick} />
         </div>
 
-        <ObraDetail 
-          obra={selectedObra} 
-          open={isDetailOpen} 
-          onOpenChange={handleDetailClose}
-        />
+        <Suspense fallback={null}>
+          <ObraDetail 
+            obra={selectedObra} 
+            open={isDetailOpen} 
+            onOpenChange={handleDetailClose}
+          />
+        </Suspense>
 
         <ShareFAB onClick={() => setIsShareSheetOpen(true)} />
         
-        <ShareSheet 
-          open={isShareSheetOpen} 
-          onOpenChange={setIsShareSheetOpen}
-        />
+        <Suspense fallback={null}>
+          <ShareSheet 
+            open={isShareSheetOpen} 
+            onOpenChange={setIsShareSheetOpen}
+          />
+        </Suspense>
       </div>
     </>
   )
