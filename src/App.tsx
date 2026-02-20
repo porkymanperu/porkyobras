@@ -5,6 +5,7 @@ import { FilterBar } from '@/components/FilterBar'
 import { StatsBar } from '@/components/StatsBar'
 import { MapView } from '@/components/MapView'
 import { ShareFAB } from '@/components/ShareFAB'
+import { AdminPage } from '@/pages/AdminPage'
 import type { Obra, TipoObra } from '@/lib/types'
 
 // Lazy-loaded components for better initial bundle size
@@ -12,11 +13,22 @@ const ObraDetail = lazy(() => import('@/components/ObraDetail').then(m => ({ def
 const ShareSheet = lazy(() => import('@/components/ShareSheet').then(m => ({ default: m.ShareSheet })))
 
 function App() {
+  const [currentPage, setCurrentPage] = useState<'map' | 'admin'>('map')
   const [obras, setObras] = useState<Obra[]>([])
   const [selectedType, setSelectedType] = useState<TipoObra | 'todas'>('todas')
   const [selectedObra, setSelectedObra] = useState<Obra | null>(null)
   const [isDetailOpen, setIsDetailOpen] = useState(false)
   const [isShareSheetOpen, setIsShareSheetOpen] = useState(false)
+
+  // Check URL hash for admin page
+  useEffect(() => {
+    const handleHashChange = () => {
+      setCurrentPage(window.location.hash === '#/admin' ? 'admin' : 'map')
+    }
+    window.addEventListener('hashchange', handleHashChange)
+    handleHashChange()
+    return () => window.removeEventListener('hashchange', handleHashChange)
+  }, [])
 
   // Dynamic import of data to reduce initial bundle size
   useEffect(() => {
@@ -40,6 +52,11 @@ function App() {
     if (!open) {
       setTimeout(() => setSelectedObra(null), 300)
     }
+  }
+
+  // Admin page only visible in development
+  if (import.meta.env.DEV && currentPage === 'admin') {
+    return <AdminPage />
   }
 
   return (
