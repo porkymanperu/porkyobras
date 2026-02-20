@@ -1,6 +1,5 @@
 import { useState, useRef, useEffect, useCallback } from 'react'
 import { Button } from '@/components/ui/button'
-import { motion } from 'framer-motion'
 
 interface BeforeAfterSliderProps {
   beforeImage: string
@@ -32,7 +31,7 @@ export function BeforeAfterSlider({ beforeImage, afterImage, altText, beforeDate
     setIsDragging(true)
   }, [])
   
-  const handleMouseMove = useCallback((e: MouseEvent) => {
+  const handlePointerMove = useCallback((e: React.PointerEvent<HTMLDivElement>) => {
     if (!isDraggingRef.current) return
     
     // Cancel previous RAF if exists to avoid queuing multiple frames
@@ -44,7 +43,7 @@ export function BeforeAfterSlider({ beforeImage, afterImage, altText, beforeDate
     })
   }, [handleMove])
 
-  const handleMouseUp = useCallback(() => {
+  const handlePointerUp = useCallback(() => {
     isDraggingRef.current = false
     setIsDragging(false)
     if (rafRef.current) {
@@ -61,17 +60,17 @@ export function BeforeAfterSlider({ beforeImage, afterImage, altText, beforeDate
 
   useEffect(() => {
     if (isDragging) {
-      document.addEventListener('mousemove', handleMouseMove, { passive: true })
-      document.addEventListener('mouseup', handleMouseUp)
+      document.addEventListener('pointermove', handlePointerMove as any, { passive: true })
+      document.addEventListener('pointerup', handlePointerUp)
       return () => {
-        document.removeEventListener('mousemove', handleMouseMove)
-        document.removeEventListener('mouseup', handleMouseUp)
+        document.removeEventListener('pointermove', handlePointerMove as any)
+        document.removeEventListener('pointerup', handlePointerUp)
         if (rafRef.current) {
           cancelAnimationFrame(rafRef.current)
         }
       }
     }
-  }, [isDragging, handleMouseMove, handleMouseUp])
+  }, [isDragging, handlePointerMove, handlePointerUp])
 
   useEffect(() => {
     const updateWidth = () => {
@@ -188,11 +187,18 @@ export function BeforeAfterSlider({ beforeImage, afterImage, altText, beforeDate
           </>
         )}
 
-        <motion.div
+        <div
           className="absolute top-0 bottom-0 w-1 bg-primary shadow-lg cursor-ew-resize"
-          style={{ left: `${sliderPosition}%`, x: '-50%' }}
-          onMouseDown={handleMouseDown}
-          transition={{ type: "spring", stiffness: 300, damping: 30 }}
+          style={{ 
+            left: `${sliderPosition}%`,
+            transform: 'translateX(-50%)',
+            transition: isDragging ? 'none' : 'left 0.15s ease-out',
+            willChange: isDragging ? 'left' : 'auto'
+          }}
+          onPointerDown={handleMouseDown}
+          onPointerMove={handlePointerMove}
+          onPointerUp={handlePointerUp}
+          onPointerLeave={handlePointerUp}
         >
           <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-8 h-8 bg-primary rounded-full shadow-lg flex items-center justify-center">
             <div className="flex gap-0.5">
@@ -200,7 +206,7 @@ export function BeforeAfterSlider({ beforeImage, afterImage, altText, beforeDate
               <div className="w-0.5 h-3 bg-primary-foreground rounded-full" />
             </div>
           </div>
-        </motion.div>
+        </div>
       </div>
 
       <div className="flex gap-1.5 justify-center">
