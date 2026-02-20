@@ -107,6 +107,8 @@ export function BeforeAfterSlider({ beforeImage, afterImage, altText, beforeDate
           src={afterImage}
           alt={`${altText} - Ahora`}
           className="absolute inset-0 w-full h-full object-cover pointer-events-none"
+          loading="lazy"
+          decoding="async"
           draggable={false}
           onError={(e) => {
             const target = e.target as HTMLImageElement
@@ -122,6 +124,8 @@ export function BeforeAfterSlider({ beforeImage, afterImage, altText, beforeDate
             src={beforeImage}
             alt={`${altText} - Antes`}
             className="absolute inset-0 h-full object-cover pointer-events-none"
+            loading="lazy"
+            decoding="async"
             style={{ 
               width: containerWidth > 0 ? `${containerWidth}px` : '100%',
               maxWidth: 'none'

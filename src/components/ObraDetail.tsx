@@ -72,6 +72,8 @@ export function ObraDetail({ obra, open, onOpenChange }: ObraDetailProps) {
                     src={imageUrl}
                     alt={obra.nombre}
                     className="w-full h-40 object-cover"
+                    loading="lazy"
+                    decoding="async"
                     onError={(e) => {
                       const target = e.target as HTMLImageElement
                       target.src = 'https://images.unsplash.com/photo-1541888946425-d81bb19240f5?w=800'
