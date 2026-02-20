@@ -29,8 +29,8 @@ export function ObraDetail({ obra, open, onOpenChange }: ObraDetailProps) {
 
   return (
     <Drawer open={open} onOpenChange={onOpenChange} modal={true} dismissible={false}>
-      <DrawerContent className="flex flex-col h-[90vh] md:h-[85vh] max-h-[90vh] md:max-h-[85vh] mt-[10vh] md:mt-[15vh]">
-        <DrawerHeader className="relative flex items-start pb-2 border-b shrink-0 px-4 pt-3">
+      <DrawerContent className="flex flex-col h-[90vh] md:h-[85vh] max-h-[90vh] md:max-h-[85vh] mt-[5vh] md:mt-[15vh]">
+        <DrawerHeader className="relative flex items-start pb-3 border-b shrink-0 px-4 pt-4 md:pt-3">
           <div className="flex-1 pr-10">
             <DrawerTitle className="text-sm font-bold leading-tight mb-1.5" style={{ fontFamily: 'Space Grotesk, sans-serif' }}>
               {obra.nombre}
