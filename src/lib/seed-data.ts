@@ -83,8 +83,6 @@ export const OBRAS_SEED: Obra[] = [
     updated_at: '2024-02-14T09:00:00Z'
   }
 ]
-    nombre: 'Pavimentación Av. Túpac Amaru',
-    descripcion: 'Repavimentación completa de 8 km de la Av. Túpac Amaru con asfalto de alta resistencia, señalización horizontal y vertical, y renovación de veredas.',
     ubicacion_lat: -12.0022,
     ubicacion_lng: -77.0511,
     ubicacion_texto: 'Independencia - Comas, Av. Túpac Amaru',
