@@ -1,13 +1,11 @@
-import { 
-  Bridge, 
-  Drop, 
-  FirstAid, 
-  BowlFood, 
-  Motorcycle, 
-  Buildings, 
-  CurrencyCircleDollar, 
-  HardHat 
-} from '@phosphor-icons/react'
+import { Bridge } from '@phosphor-icons/react/dist/icons/Bridge'
+import { Drop } from '@phosphor-icons/react/dist/icons/Drop'
+import { FirstAid } from '@phosphor-icons/react/dist/icons/FirstAid'
+import { BowlFood } from '@phosphor-icons/react/dist/icons/BowlFood'
+import { Motorcycle } from '@phosphor-icons/react/dist/icons/Motorcycle'
+import { Buildings } from '@phosphor-icons/react/dist/icons/Buildings'
+import { CurrencyCircleDollar } from '@phosphor-icons/react/dist/icons/CurrencyCircleDollar'
+import { HardHat } from '@phosphor-icons/react/dist/icons/HardHat'
 import type { TipoObra } from './types'
 
 export const TIPO_OBRA_LABELS: Record<TipoObra, string> = {
