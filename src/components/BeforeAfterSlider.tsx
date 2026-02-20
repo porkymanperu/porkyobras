@@ -12,6 +12,7 @@ interface BeforeAfterSliderProps {
 export function BeforeAfterSlider({ beforeImage, afterImage, altText, beforeDate, afterDate }: BeforeAfterSliderProps) {
   const [sliderPosition, setSliderPosition] = useState(50)
   const [isDragging, setIsDragging] = useState(false)
+  const [isInteracting, setIsInteracting] = useState(false)
   const [containerWidth, setContainerWidth] = useState(0)
   const containerRef = useRef<HTMLDivElement>(null)
   const rafRef = useRef<number | null>(null)
@@ -24,6 +25,10 @@ export function BeforeAfterSlider({ beforeImage, afterImage, altText, beforeDate
     const x = clientX - rect.left
     const percentage = Math.max(0, Math.min(100, (x / rect.width) * 100))
     setSliderPosition(percentage)
+    setIsInteracting(true)
+    
+    // Reset interaction state after movement completes
+    setTimeout(() => setIsInteracting(false), 50)
   }, [])
 
   const handleMouseDown = useCallback(() => {
@@ -46,6 +51,7 @@ export function BeforeAfterSlider({ beforeImage, afterImage, altText, beforeDate
   const handlePointerUp = useCallback(() => {
     isDraggingRef.current = false
     setIsDragging(false)
+    setIsInteracting(false)
     if (rafRef.current) {
       cancelAnimationFrame(rafRef.current)
       rafRef.current = null
@@ -101,6 +107,12 @@ export function BeforeAfterSlider({ beforeImage, afterImage, altText, beforeDate
         ref={containerRef}
         className="relative w-full h-40 rounded-lg overflow-hidden border border-border select-none touch-none cursor-ew-resize"
         onTouchMove={handleTouchMove}
+        onPointerDown={(e) => {
+          if (e.target === e.currentTarget || (e.target as HTMLElement).tagName === 'IMG') {
+            handleMouseDown()
+            handleMove(e.clientX)
+          }
+        }}
       >
         <img
           src={afterImage}
@@ -192,8 +204,8 @@ export function BeforeAfterSlider({ beforeImage, afterImage, altText, beforeDate
           style={{ 
             left: `${sliderPosition}%`,
             transform: 'translateX(-50%)',
-            transition: isDragging ? 'none' : 'left 0.15s ease-out',
-            willChange: isDragging ? 'left' : 'auto'
+            transition: (isDragging || isInteracting) ? 'none' : 'left 0.15s ease-out',
+            willChange: (isDragging || isInteracting) ? 'left' : 'auto'
           }}
           onPointerDown={handleMouseDown}
           onPointerMove={handlePointerMove}

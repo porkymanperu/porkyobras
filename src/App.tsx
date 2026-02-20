@@ -1,4 +1,4 @@
-import { useState, lazy, Suspense } from 'react'
+import { useState, useEffect, lazy, Suspense } from 'react'
 import { Toaster } from 'sonner'
 import { Header } from '@/components/Header'
 import { FilterBar } from '@/components/FilterBar'
@@ -6,21 +6,26 @@ import { StatsBar } from '@/components/StatsBar'
 import { MapView } from '@/components/MapView'
 import { ShareFAB } from '@/components/ShareFAB'
 import type { Obra, TipoObra } from '@/lib/types'
-import { OBRAS_SEED } from '@/lib/seed-data'
 
 // Lazy-loaded components for better initial bundle size
 const ObraDetail = lazy(() => import('@/components/ObraDetail').then(m => ({ default: m.ObraDetail })))
 const ShareSheet = lazy(() => import('@/components/ShareSheet').then(m => ({ default: m.ShareSheet })))
 
 function App() {
-  const [obras] = useState<Obra[]>(OBRAS_SEED)
+  const [obras, setObras] = useState<Obra[]>([])
   const [selectedType, setSelectedType] = useState<TipoObra | 'todas'>('todas')
   const [selectedObra, setSelectedObra] = useState<Obra | null>(null)
   const [isDetailOpen, setIsDetailOpen] = useState(false)
   const [isShareSheetOpen, setIsShareSheetOpen] = useState(false)
 
+  // Dynamic import of data to reduce initial bundle size
+  useEffect(() => {
+    import('@/lib/seed-data').then(module => {
+      setObras(module.OBRAS_SEED)
+    })
+  }, [])
 
-  const obrasData = obras || []
+  const obrasData = obras
   const filteredObras = selectedType === 'todas' 
     ? obrasData 
     : obrasData.filter(obra => obra.tipo_obra === selectedType)
