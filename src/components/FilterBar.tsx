@@ -9,7 +9,7 @@ interface FilterBarProps {
 
 export function FilterBar({ selectedType, onTypeChange }: FilterBarProps) {
   return (
-    <div className="fixed top-[76px] md:top-[84px] left-0 right-0 bg-background/98 backdrop-blur-sm border-b border-border shadow-sm z-[10000]">
+    <div className="fixed top-[76px] md:top-[84px] left-0 right-0 bg-background/98 border-b border-border shadow-sm z-[10000]">
       <div className="px-4 py-2.5 md:px-6 md:py-3">
         <div className="flex items-center gap-3">
           <label htmlFor="tipo-filter" className="text-sm font-medium text-foreground whitespace-nowrap" style={{ fontFamily: 'Space Grotesk, sans-serif' }}>
