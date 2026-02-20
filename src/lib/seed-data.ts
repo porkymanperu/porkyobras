@@ -84,8 +84,6 @@ export const OBRAS_SEED: Obra[] = [
   }
 ]
 
-    descripcion: 'Segunda fase del viaducto elevado que conecta La Molina con San Borja. 4 km de vía expresa con tecnología antisísmica de última generación.',
-    ubicacion_lat: -12.0823,
     ubicacion_lng: -76.9756,
     ubicacion_texto: 'La Molina, Av. Javier Prado Este',
     tipo_obra: 'mega_obras',
