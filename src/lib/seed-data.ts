@@ -83,20 +83,7 @@ export const OBRAS_SEED: Obra[] = [
     updated_at: '2024-02-14T09:00:00Z'
   }
 ]
-    ubicacion_lat: -12.0022,
-    ubicacion_lng: -77.0511,
-    ubicacion_texto: 'Independencia - Comas, Av. Túpac Amaru',
-    tipo_obra: 'infraestructura',
-    foto_actual_url: 'https://images.unsplash.com/photo-1581092160562-40aa08e78837?w=800',
-    foto_anterior_url: 'https://images.unsplash.com/photo-1621544402532-c96e8d9c1e66?w=800',
-    link_mas_info: 'https://www.gob.pe/mtc',
-    estado: 'en_ejecucion',
-    created_at: '2024-01-25T07:30:00Z',
-    updated_at: '2024-03-18T10:15:00Z'
-  },
-  {
-    id: '9',
-    nombre: 'Viaducto Javier Prado - Etapa 2',
+
     descripcion: 'Segunda fase del viaducto elevado que conecta La Molina con San Borja. 4 km de vía expresa con tecnología antisísmica de última generación.',
     ubicacion_lat: -12.0823,
     ubicacion_lng: -76.9756,
