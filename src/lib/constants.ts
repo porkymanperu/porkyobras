@@ -80,10 +80,10 @@ export const TIPO_OBRA_ICONS_SVG: Record<TipoObra, string> = {
   infraestructura_lima_norte: '<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="white" viewBox="0 0 256 256"><path d="M224,152v56a8,8,0,0,1-16,0V152a8,8,0,0,1,16,0Zm-72,8a8,8,0,0,0-8,8v40a8,8,0,0,0,16,0V168A8,8,0,0,0,152,160Zm-48,16a8,8,0,0,0-8,8v24a8,8,0,0,0,16,0V184A8,8,0,0,0,104,176ZM56,192a8,8,0,0,0-8,8v8a8,8,0,0,0,16,0v-8A8,8,0,0,0,56,192ZM233.35,82.36a16,16,0,0,1-19.71,11L80,58.72a15.88,15.88,0,0,1-11-19.71L74,23.92A16,16,0,0,1,93.72,13l133.68,34.6a15.88,15.88,0,0,1,11,19.71ZM224,123.1,80.66,89.17l-4.14,14.61L88,107.63V208a8,8,0,0,0,16,0V127.57l34,8.78v2.55a8,8,0,0,0,8,8h32a8,8,0,0,0,8-8V144l38,9.84Z"></path></svg>',
   infraestructura_lima_centro: '<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="white" viewBox="0 0 256 256"><path d="M224,152v56a8,8,0,0,1-16,0V152a8,8,0,0,1,16,0Zm-72,8a8,8,0,0,0-8,8v40a8,8,0,0,0,16,0V168A8,8,0,0,0,152,160Zm-48,16a8,8,0,0,0-8,8v24a8,8,0,0,0,16,0V184A8,8,0,0,0,104,176ZM56,192a8,8,0,0,0-8,8v8a8,8,0,0,0,16,0v-8A8,8,0,0,0,56,192ZM233.35,82.36a16,16,0,0,1-19.71,11L80,58.72a15.88,15.88,0,0,1-11-19.71L74,23.92A16,16,0,0,1,93.72,13l133.68,34.6a15.88,15.88,0,0,1,11,19.71ZM224,123.1,80.66,89.17l-4.14,14.61L88,107.63V208a8,8,0,0,0,16,0V127.57l34,8.78v2.55a8,8,0,0,0,8,8h32a8,8,0,0,0,8-8V144l38,9.84Z"></path></svg>',
   parque: '<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="white" viewBox="0 0 256 256"><path d="M104,80a28,28,0,1,0-28-28A28,28,0,0,0,104,80Zm0-48a20,20,0,1,1-20,20A20,20,0,0,1,104,32Zm96,64a28,28,0,1,0-28-28A28,28,0,0,0,200,96Zm0-48a20,20,0,1,1-20,20A20,20,0,0,1,200,48ZM160,228a8,8,0,0,1-8,8H104a8,8,0,0,1,0-16h48A8,8,0,0,1,160,228Zm40,0a8,8,0,0,1-8,8H176a8,8,0,0,1,0-16h16A8,8,0,0,1,200,228ZM96,228a8,8,0,0,1-8,8H56a8,8,0,0,1,0-16H88A8,8,0,0,1,96,228Zm8-88a8,8,0,0,1-8-8V120a8,8,0,0,1,16,0v12A8,8,0,0,1,104,140Zm96,0a8,8,0,0,1-8-8V120a8,8,0,0,1,16,0v12A8,8,0,0,1,200,140Zm-96,64v-32a8,8,0,0,1,16,0v32a8,8,0,0,1-16,0Zm96,0v-32a8,8,0,0,1,16,0v32a8,8,0,0,1-16,0Z"></path></svg>',
-}
+  }
 
 export const TIPO_OBRA_STATS: Record<TipoObra | 'todas', string> = {
-  todas: '76 obras públicas',
+  todas: '+200 obras públicas',
   mega_obras: '+10 mega Proyectos',
   agua_emergencia: '600,000 beneficiados',
   hospitales_solidaridad: '+60 hospitales',
@@ -97,3 +97,6 @@ export const TIPO_OBRA_STATS: Record<TipoObra | 'todas', string> = {
   infraestructura_lima_centro: 'Infraestructura Lima Centro',
   parque: 'Parques y Espacios Verdes',
 }
+
+
+  

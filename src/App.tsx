@@ -9,7 +9,6 @@ import { ShareFAB } from '@/components/ShareFAB'
 import { ObrasPanel } from '@/components/ObrasPanel'
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
-import { AdminPage } from '@/pages/AdminPage'
 import type { Obra, TipoObra } from '@/lib/types'
 
 // Lazy-loaded components for better initial bundle size
