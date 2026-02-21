@@ -8,6 +8,7 @@ import { X, ArrowSquareOut } from '@phosphor-icons/react'
 import type { Obra } from '@/lib/types'
 import { ESTADO_LABELS, ESTADO_COLORS, TIPO_OBRA_ICONS, TIPO_OBRA_LABELS, TIPO_OBRA_COLORS } from '@/lib/constants'
 import { BeforeAfterSlider } from '@/components/BeforeAfterSlider'
+import { LazyImage } from '@/components/LazyImage'
 
 interface ObraDetailProps {
   obra: Obra | null
@@ -76,16 +77,14 @@ export function ObraDetail({ obra, open, onOpenChange }: ObraDetailProps) {
             ) : (
               <>
                 <div className="rounded-lg overflow-hidden border border-border">
-                  <img
+                  <LazyImage
                     src={imageUrl}
                     alt={obra.nombre}
                     className="w-full h-40 md:h-56 object-cover"
-                    loading="lazy"
-                    decoding="async"
-                    onError={(e) => {
-                      const target = e.target as HTMLImageElement
-                      target.src = 'https://images.unsplash.com/photo-1541888946425-d81bb19240f5?w=800'
-                    }}
+                    containerClassName="rounded-lg overflow-hidden"
+                    useVercelOptimization={true}
+                    imageWidth={800}
+                    imageQuality={75}
                   />
                 </div>
                 {obra.foto_actual_url && obra.fecha_foto_actual && (
