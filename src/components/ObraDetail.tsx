@@ -82,9 +82,6 @@ export function ObraDetail({ obra, open, onOpenChange }: ObraDetailProps) {
                     alt={obra.nombre}
                     className="w-full h-40 md:h-56 object-cover"
                     containerClassName="rounded-lg overflow-hidden"
-                    useVercelOptimization={true}
-                    imageWidth={800}
-                    imageQuality={75}
                   />
                 </div>
                 {obra.foto_actual_url && obra.fecha_foto_actual && (

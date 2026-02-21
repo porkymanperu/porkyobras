@@ -1,5 +1,6 @@
 import { useState, useRef, useEffect, useCallback } from 'react'
 import { Button } from '@/components/ui/button'
+import { LazyImage } from '@/components/LazyImage'
 
 interface BeforeAfterSliderProps {
   beforeImage: string

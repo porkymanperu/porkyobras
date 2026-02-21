@@ -8,6 +8,7 @@ import { MapView } from '@/components/MapView'
 import { ShareFAB } from '@/components/ShareFAB'
 import { ObrasPanel } from '@/components/ObrasPanel'
 import { Button } from '@/components/ui/button'
+import { Badge } from '@/components/ui/badge'
 import { AdminPage } from '@/pages/AdminPage'
 import type { Obra, TipoObra } from '@/lib/types'
 
@@ -18,11 +19,12 @@ const ShareSheet = lazy(() => import('@/components/ShareSheet').then(m => ({ def
 function App() {
   const [currentPage, setCurrentPage] = useState<'map' | 'admin'>('map')
   const [obras, setObras] = useState<Obra[]>([])
-  const [selectedType, setSelectedType] = useState<TipoObra | 'todas'>('mega_obras')
+  const [selectedType, setSelectedType] = useState<TipoObra | 'todas'>('todas')
   const [selectedObra, setSelectedObra] = useState<Obra | null>(null)
   const [isDetailOpen, setIsDetailOpen] = useState(false)
   const [isShareSheetOpen, setIsShareSheetOpen] = useState(false)
   const [isObrasPanelOpen, setIsObrasPanelOpen] = useState(false)
+  const [detailOpenedFromPanel, setDetailOpenedFromPanel] = useState(false)
 
   // Check URL hash for admin page
   useEffect(() => {
@@ -54,13 +56,18 @@ function App() {
   const handleDetailClose = (open: boolean) => {
     setIsDetailOpen(open)
     if (!open) {
-      setTimeout(() => setSelectedObra(null), 300)
+      setTimeout(() => {
+        setSelectedObra(null)
+        setDetailOpenedFromPanel(false)
+      }, 300)
     }
   }
 
   const handleObraPanelClick = (obra: Obra) => {
     setSelectedObra(obra)
+    setDetailOpenedFromPanel(true)
     setIsDetailOpen(true)
+    // NO cerramos el panel - permanece abierto
   }
 
   // Admin page only visible in development
@@ -89,21 +96,26 @@ function App() {
         </Suspense>
 
         <ObrasPanel
-          obras={obrasData}
+          obras={filteredObras}
           open={isObrasPanelOpen}
           onOpenChange={setIsObrasPanelOpen}
           onObraClick={handleObraPanelClick}
         />
 
         {!isObrasPanelOpen && (
-          <Button
-            onClick={() => setIsObrasPanelOpen(true)}
-            aria-label="Abrir panel de obras"
-            className="fixed bottom-[88px] left-4 z-[900] h-12 w-12 rounded-full shadow-lg hover:shadow-xl transition-all duration-200 bg-primary text-primary-foreground p-0 border-2 border-white"
-            size="icon"
-          >
-            <List size={26} weight="bold" />
-          </Button>
+          <div className="fixed bottom-[88px] left-4 z-[900]">
+            <Button
+              onClick={() => setIsObrasPanelOpen(true)}
+              aria-label="Abrir catálogo de obras"
+              className="relative h-16 w-16 rounded-full shadow-lg hover:shadow-xl transition-all duration-200 bg-primary text-primary-foreground p-0 border-2 border-white animate-pulse-subtle"
+              size="icon"
+            >
+              <List size={48} weight="bold" />
+              <Badge className="absolute -top-3 -right-3 h-8 w-8 flex items-center justify-center p-0 bg-red-500 text-white text-sm font-bold rounded-full border-2 border-white">
+                {filteredObras.length}
+              </Badge>
+            </Button>
+          </div>
         )}
 
         <ShareFAB onClick={() => setIsShareSheetOpen(true)} />

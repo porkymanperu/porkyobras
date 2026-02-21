@@ -1,19 +1,12 @@
 /**
- * Image optimization utilities for Vercel Image Optimization
+ * Image utility functions
  */
 
 export function optimizeImageUrl(url: string, width: number = 800, quality: number = 75): string {
   if (!url) return ''
   
-  // Use Vercel Image Optimization
-  // Only works in production when deployed on Vercel
-  try {
-    const encodedUrl = encodeURIComponent(url)
-    return `https://vercel.com/_next/image?url=${encodedUrl}&w=${width}&q=${quality}`
-  } catch (error) {
-    console.error('Error optimizing image URL:', error)
-    return url
-  }
+  // Return original URL (can be extended with CDN/optimization in future)
+  return url
 }
 
 export function generateBlurPlaceholder(width: number = 10, height: number = 10): string {

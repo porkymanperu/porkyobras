@@ -85,7 +85,6 @@ export function ObrasPanel({ obras, open, onOpenChange, onObraClick }: ObrasPane
                       key={obra.id}
                       onClick={() => {
                         onObraClick(obra)
-                        onOpenChange(false)
                       }}
                       className="w-full flex items-start gap-3 p-2 rounded-lg hover:bg-accent transition-colors text-left group"
                     >

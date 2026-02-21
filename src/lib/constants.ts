@@ -7,6 +7,7 @@ import { Buildings } from '@phosphor-icons/react/dist/icons/Buildings'
 import { CurrencyCircleDollar } from '@phosphor-icons/react/dist/icons/CurrencyCircleDollar'
 import { HardHat } from '@phosphor-icons/react/dist/icons/HardHat'
 import { Plant } from '@phosphor-icons/react/dist/icons/Plant'
+import { Rows } from '@phosphor-icons/react/dist/icons/Rows'
 import type { TipoObra } from './types'
 
 export const TIPO_OBRA_LABELS: Record<TipoObra, string> = {
@@ -82,7 +83,7 @@ export const TIPO_OBRA_ICONS_SVG: Record<TipoObra, string> = {
 }
 
 export const TIPO_OBRA_STATS: Record<TipoObra | 'todas', string> = {
-  todas: '52 obras públicas',
+  todas: '76 obras públicas',
   mega_obras: '+10 mega Proyectos',
   agua_emergencia: '600,000 beneficiados',
   hospitales_solidaridad: '+60 hospitales',
