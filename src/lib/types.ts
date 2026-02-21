@@ -10,6 +10,7 @@ export type TipoObra =
   | 'infraestructura_lima_sur'
   | 'infraestructura_lima_norte'
   | 'infraestructura_lima_centro'
+  | 'parque'
 
 export type EstadoObra = 'adjudicado' | 'en_ejecucion' | 'ejecutado'
 

@@ -1,7 +1,7 @@
 import { useEffect, useRef, useMemo } from 'react'
 import L from 'leaflet'
 import { MapContainer, TileLayer, Marker, useMap } from 'react-leaflet'
-import type { Obra, TipoObra } from '@/lib/types'
+import type { Obra, TipoObra, EstadoObra } from '@/lib/types'
 import { TIPO_OBRA_ICONS_SVG, TIPO_OBRA_COLORS } from '@/lib/constants'
 import 'leaflet/dist/leaflet.css'
 
@@ -10,22 +10,29 @@ interface MapViewProps {
   onMarkerClick: (obra: Obra) => void
 }
 
-function createCustomIcon(tipoObra: TipoObra) {
+function createCustomIcon(tipoObra: TipoObra, estado: EstadoObra) {
   const svgIcon = TIPO_OBRA_ICONS_SVG[tipoObra]
   const color = TIPO_OBRA_COLORS[tipoObra]
+  
   const iconMarkup = `
     <div style="
-      background: ${color};
-      border-radius: 50%;
+      position: relative;
       width: 40px;
       height: 40px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.3);
-      border: 3px solid white;
     ">
-      ${svgIcon}
+      <div style="
+        background: ${color};
+        border-radius: 50%;
+        width: 40px;
+        height: 40px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+        border: 3px solid white;
+      ">
+        ${svgIcon}
+      </div>
     </div>
   `
 
@@ -58,19 +65,20 @@ function MapUpdater({ obras }: { obras: Obra[] }) {
 export function MapView({ obras, onMarkerClick }: MapViewProps) {
   const defaultCenter: [number, number] = [-12.0464, -77.0428]
   const defaultZoom = 11
-  const iconCacheRef = useRef<Map<TipoObra, ReturnType<typeof createCustomIcon>>>(new Map())
+  const iconCacheRef = useRef<Map<string, ReturnType<typeof createCustomIcon>>>(new Map())
 
-  const getOrCreateIcon = (tipoObra: TipoObra) => {
-    if (!iconCacheRef.current.has(tipoObra)) {
-      iconCacheRef.current.set(tipoObra, createCustomIcon(tipoObra))
+  const getOrCreateIcon = (tipoObra: TipoObra, estado: EstadoObra) => {
+    const key = `${tipoObra}-${estado}`
+    if (!iconCacheRef.current.has(key)) {
+      iconCacheRef.current.set(key, createCustomIcon(tipoObra, estado))
     }
-    return iconCacheRef.current.get(tipoObra)!
+    return iconCacheRef.current.get(key)!
   }
 
   const markers = useMemo(() => {
     return obras.map((obra) => ({
       ...obra,
-      icon: getOrCreateIcon(obra.tipo_obra)
+      icon: getOrCreateIcon(obra.tipo_obra, obra.estado)
     }))
   }, [obras])
 
