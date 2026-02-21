@@ -20,7 +20,6 @@ export function FilterBar({ selectedType, onTypeChange }: FilterBarProps) {
               <SelectValue placeholder="Seleccionar tipo" />
             </SelectTrigger>
             <SelectContent className="max-h-[300px] z-[10001]">
-              <SelectItem value="todas">Todas las obras</SelectItem>
               {Object.entries(TIPO_OBRA_LABELS).map(([key, label]) => (
                 <SelectItem key={key} value={key}>
                   {label}

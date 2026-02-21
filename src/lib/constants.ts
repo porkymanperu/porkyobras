@@ -16,7 +16,10 @@ export const TIPO_OBRA_LABELS: Record<TipoObra, string> = {
   motos_policia: 'Motos para la Policía',
   centro_historico: 'Recuperación Centro Histórico',
   anulacion_peajes: 'Anulación de Peajes',
-  infraestructura: 'Infraestructura',
+  infraestructura_lima_este: 'Infraestructura Lima Este',
+  infraestructura_lima_sur: 'Infraestructura Lima Sur',
+  infraestructura_lima_norte: 'Infraestructura Lima Norte',
+  infraestructura_lima_centro: 'Infraestructura Lima Centro',
 }
 
 export const TIPO_OBRA_ICONS: Record<TipoObra, typeof Bridge> = {
@@ -27,7 +30,10 @@ export const TIPO_OBRA_ICONS: Record<TipoObra, typeof Bridge> = {
   motos_policia: Motorcycle,
   centro_historico: Buildings,
   anulacion_peajes: CurrencyCircleDollar,
-  infraestructura: HardHat,
+  infraestructura_lima_este: HardHat,
+  infraestructura_lima_sur: HardHat,
+  infraestructura_lima_norte: HardHat,
+  infraestructura_lima_centro: HardHat,
 }
 
 export const ESTADO_LABELS: Record<string, string> = {
@@ -50,7 +56,10 @@ export const TIPO_OBRA_COLORS: Record<TipoObra, string> = {
   motos_policia: 'oklch(0.45 0.15 250)',
   centro_historico: 'oklch(0.50 0.18 30)',
   anulacion_peajes: 'oklch(0.55 0.20 145)',
-  infraestructura: 'oklch(0.50 0.18 320)',
+  infraestructura_lima_este: 'oklch(0.50 0.18 320)',
+  infraestructura_lima_sur: 'oklch(0.52 0.18 10)',
+  infraestructura_lima_norte: 'oklch(0.52 0.18 210)',
+  infraestructura_lima_centro: 'oklch(0.52 0.18 70)',
 }
 
 export const TIPO_OBRA_ICONS_SVG: Record<TipoObra, string> = {
@@ -61,7 +70,10 @@ export const TIPO_OBRA_ICONS_SVG: Record<TipoObra, string> = {
   motos_policia: '<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="white" viewBox="0 0 256 256"><path d="M216,120a41,41,0,0,0-6.6.55l-5.82-15.14A55.64,55.64,0,0,1,216,104a8,8,0,0,0,0-16H196.88L183.47,53.13A8,8,0,0,0,176,48H144a8,8,0,0,0,0,16h26.51l9.23,24H152c-18.5,0-33.5,4.31-43.37,12.46a16,16,0,0,1-16.76,2.07C81.29,97.72,31.13,77.33,26.71,75.6L21,73.36A17.74,17.74,0,0,0,16,72a8,8,0,0,0-2.87,15.46h0c.46.18,47.19,18.3,72.13,29.63A32.15,32.15,0,0,0,118.33,121c5.88-4.57,15.47-7,28.67-7h28.31L158.42,152H136a32,32,0,0,0-31,40H89a32,32,0,1,0,0,16h50a32,32,0,0,0,62-8,31.78,31.78,0,0,0-5.53-17.82L213.2,137.4A40,40,0,1,0,216,120ZM56,200a16,16,0,1,1,16-16A16,16,0,0,1,56,200Zm120,0a16,16,0,1,1,16-16A16,16,0,0,1,176,200Zm23.35-64L181.06,168H159l18.29-32ZM216,184a24,24,0,1,1,24-24A24,24,0,0,1,216,184Z"></path></svg>',
   centro_historico: '<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="white" viewBox="0 0 256 256"><path d="M240,208H224V96a16,16,0,0,0-16-16H164.94L139.31,55.31A16,16,0,0,0,128,50.69h0a16,16,0,0,0-11.31,4.62L91.06,80H48A16,16,0,0,0,32,96V208H16a8,8,0,0,0,0,16H240a8,8,0,0,0,0-16ZM208,96V208H184V160a8,8,0,0,0-8-8H136a8,8,0,0,0-8,8v48H48V96H92.69a16,16,0,0,0,11.31-4.69L128,67.31l24,24A16,16,0,0,0,163.31,96H208Zm-40,112H144V168h24ZM80,112v16a8,8,0,0,1-16,0V112a8,8,0,0,1,16,0Zm0,56v16a8,8,0,0,1-16,0V168a8,8,0,0,1,16,0Zm96-56v16a8,8,0,0,1-16,0V112a8,8,0,0,1,16,0Z"></path></svg>',
   anulacion_peajes: '<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="white" viewBox="0 0 256 256"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm88,104a87.62,87.62,0,0,1-6.4,32.94l-44.7-27.49a8,8,0,0,0-5.9-1.33V80a8,8,0,0,0-16,0v58.4a8,8,0,0,0,4.2,7l43.35,26.65a87.62,87.62,0,0,1-135,11.67L91.83,97.62A64,64,0,0,1,192,112,8,8,0,0,0,200,99.6a80,80,0,0,0-128,84l-25.9,63.58A88,88,0,0,1,216,128Zm-127.4,61.51a8,8,0,0,0-2.11,3.76L74.74,225.92A88.26,88.26,0,0,1,60.08,222l25.5-62.62a64.07,64.07,0,0,0,3,26.13ZM88.81,198.48A48,48,0,1,1,144,112a8,8,0,0,0,0-16,64,64,0,0,0-62,80.35L56.7,226.88A87.85,87.85,0,0,1,40,128,88,88,0,0,1,192,99.6V80A104.11,104.11,0,0,0,88.81,198.48Z"></path></svg>',
-  infraestructura: '<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="white" viewBox="0 0 256 256"><path d="M224,152v56a8,8,0,0,1-16,0V152a8,8,0,0,1,16,0Zm-72,8a8,8,0,0,0-8,8v40a8,8,0,0,0,16,0V168A8,8,0,0,0,152,160Zm-48,16a8,8,0,0,0-8,8v24a8,8,0,0,0,16,0V184A8,8,0,0,0,104,176ZM56,192a8,8,0,0,0-8,8v8a8,8,0,0,0,16,0v-8A8,8,0,0,0,56,192ZM233.35,82.36a16,16,0,0,1-19.71,11L80,58.72a15.88,15.88,0,0,1-11-19.71L74,23.92A16,16,0,0,1,93.72,13l133.68,34.6a15.88,15.88,0,0,1,11,19.71ZM224,123.1,80.66,89.17l-4.14,14.61L88,107.63V208a8,8,0,0,0,16,0V127.57l34,8.78v2.55a8,8,0,0,0,8,8h32a8,8,0,0,0,8-8V144l38,9.84Z"></path></svg>',
+  infraestructura_lima_este: '<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="white" viewBox="0 0 256 256"><path d="M224,152v56a8,8,0,0,1-16,0V152a8,8,0,0,1,16,0Zm-72,8a8,8,0,0,0-8,8v40a8,8,0,0,0,16,0V168A8,8,0,0,0,152,160Zm-48,16a8,8,0,0,0-8,8v24a8,8,0,0,0,16,0V184A8,8,0,0,0,104,176ZM56,192a8,8,0,0,0-8,8v8a8,8,0,0,0,16,0v-8A8,8,0,0,0,56,192ZM233.35,82.36a16,16,0,0,1-19.71,11L80,58.72a15.88,15.88,0,0,1-11-19.71L74,23.92A16,16,0,0,1,93.72,13l133.68,34.6a15.88,15.88,0,0,1,11,19.71ZM224,123.1,80.66,89.17l-4.14,14.61L88,107.63V208a8,8,0,0,0,16,0V127.57l34,8.78v2.55a8,8,0,0,0,8,8h32a8,8,0,0,0,8-8V144l38,9.84Z"></path></svg>',
+  infraestructura_lima_sur: '<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="white" viewBox="0 0 256 256"><path d="M224,152v56a8,8,0,0,1-16,0V152a8,8,0,0,1,16,0Zm-72,8a8,8,0,0,0-8,8v40a8,8,0,0,0,16,0V168A8,8,0,0,0,152,160Zm-48,16a8,8,0,0,0-8,8v24a8,8,0,0,0,16,0V184A8,8,0,0,0,104,176ZM56,192a8,8,0,0,0-8,8v8a8,8,0,0,0,16,0v-8A8,8,0,0,0,56,192ZM233.35,82.36a16,16,0,0,1-19.71,11L80,58.72a15.88,15.88,0,0,1-11-19.71L74,23.92A16,16,0,0,1,93.72,13l133.68,34.6a15.88,15.88,0,0,1,11,19.71ZM224,123.1,80.66,89.17l-4.14,14.61L88,107.63V208a8,8,0,0,0,16,0V127.57l34,8.78v2.55a8,8,0,0,0,8,8h32a8,8,0,0,0,8-8V144l38,9.84Z"></path></svg>',
+  infraestructura_lima_norte: '<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="white" viewBox="0 0 256 256"><path d="M224,152v56a8,8,0,0,1-16,0V152a8,8,0,0,1,16,0Zm-72,8a8,8,0,0,0-8,8v40a8,8,0,0,0,16,0V168A8,8,0,0,0,152,160Zm-48,16a8,8,0,0,0-8,8v24a8,8,0,0,0,16,0V184A8,8,0,0,0,104,176ZM56,192a8,8,0,0,0-8,8v8a8,8,0,0,0,16,0v-8A8,8,0,0,0,56,192ZM233.35,82.36a16,16,0,0,1-19.71,11L80,58.72a15.88,15.88,0,0,1-11-19.71L74,23.92A16,16,0,0,1,93.72,13l133.68,34.6a15.88,15.88,0,0,1,11,19.71ZM224,123.1,80.66,89.17l-4.14,14.61L88,107.63V208a8,8,0,0,0,16,0V127.57l34,8.78v2.55a8,8,0,0,0,8,8h32a8,8,0,0,0,8-8V144l38,9.84Z"></path></svg>',
+  infraestructura_lima_centro: '<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="white" viewBox="0 0 256 256"><path d="M224,152v56a8,8,0,0,1-16,0V152a8,8,0,0,1,16,0Zm-72,8a8,8,0,0,0-8,8v40a8,8,0,0,0,16,0V168A8,8,0,0,0,152,160Zm-48,16a8,8,0,0,0-8,8v24a8,8,0,0,0,16,0V184A8,8,0,0,0,104,176ZM56,192a8,8,0,0,0-8,8v8a8,8,0,0,0,16,0v-8A8,8,0,0,0,56,192ZM233.35,82.36a16,16,0,0,1-19.71,11L80,58.72a15.88,15.88,0,0,1-11-19.71L74,23.92A16,16,0,0,1,93.72,13l133.68,34.6a15.88,15.88,0,0,1,11,19.71ZM224,123.1,80.66,89.17l-4.14,14.61L88,107.63V208a8,8,0,0,0,16,0V127.57l34,8.78v2.55a8,8,0,0,0,8,8h32a8,8,0,0,0,8-8V144l38,9.84Z"></path></svg>',
 }
 
 export const TIPO_OBRA_STATS: Record<TipoObra | 'todas', string> = {
@@ -73,5 +85,8 @@ export const TIPO_OBRA_STATS: Record<TipoObra | 'todas', string> = {
   motos_policia: '4,000 motos',
   centro_historico: '120 edificios restaurados',
   anulacion_peajes: '15 peajes eliminados',
-  infraestructura: '35 obras en progreso',
+  infraestructura_lima_este: 'Infraestructura Lima Este',
+  infraestructura_lima_sur: 'Infraestructura Lima Sur',
+  infraestructura_lima_norte: 'Infraestructura Lima Norte',
+  infraestructura_lima_centro: 'Infraestructura Lima Centro',
 }

@@ -19,7 +19,10 @@ const OBRA_TYPES = [
   'motos_policia',
   'centro_historico',
   'anulacion_peajes',
-  'infraestructura'
+  'infraestructura_lima_este',
+  'infraestructura_lima_sur',
+  'infraestructura_lima_norte',
+  'infraestructura_lima_centro'
 ]
 
 const ESTADOS = ['ejecutado', 'en_ejecucion', 'adjudicado']

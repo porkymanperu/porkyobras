@@ -1,10 +1,12 @@
 import { useState } from 'react'
+import L from 'leaflet'
+import { MapContainer, Marker, TileLayer } from 'react-leaflet'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Drawer, DrawerContent, DrawerHeader, DrawerTitle } from '@/components/ui/drawer'
 import { X, ArrowSquareOut } from '@phosphor-icons/react'
 import type { Obra } from '@/lib/types'
-import { ESTADO_LABELS, ESTADO_COLORS, TIPO_OBRA_ICONS, TIPO_OBRA_LABELS } from '@/lib/constants'
+import { ESTADO_LABELS, ESTADO_COLORS, TIPO_OBRA_ICONS, TIPO_OBRA_LABELS, TIPO_OBRA_COLORS } from '@/lib/constants'
 import { BeforeAfterSlider } from '@/components/BeforeAfterSlider'
 
 interface ObraDetailProps {
@@ -26,6 +28,12 @@ export function ObraDetail({ obra, open, onOpenChange }: ObraDetailProps) {
   const Icon = TIPO_OBRA_ICONS[obra.tipo_obra]
   const imageUrl = obra.foto_actual_url || 'https://images.unsplash.com/photo-1541888946425-d81bb19240f5?w=800'
   const hasBeforeAfter = obra.foto_anterior_url && obra.foto_actual_url
+  const miniMapIcon = L.divIcon({
+    html: `<div style="width: 14px; height: 14px; border-radius: 50%; background: ${TIPO_OBRA_COLORS[obra.tipo_obra]}; border: 2px solid white; box-shadow: 0 1px 4px rgba(0,0,0,0.35);"></div>`,
+    className: 'mini-map-marker',
+    iconSize: [14, 14],
+    iconAnchor: [7, 7],
+  })
 
   return (
     <Drawer open={open} onOpenChange={onOpenChange} modal={true} dismissible={false}>
@@ -71,7 +79,7 @@ export function ObraDetail({ obra, open, onOpenChange }: ObraDetailProps) {
                   <img
                     src={imageUrl}
                     alt={obra.nombre}
-                    className="w-full h-40 object-cover"
+                    className="w-full h-40 md:h-56 object-cover"
                     loading="lazy"
                     decoding="async"
                     onError={(e) => {
@@ -95,6 +103,37 @@ export function ObraDetail({ obra, open, onOpenChange }: ObraDetailProps) {
               <p className="text-xs text-foreground" style={{ fontFamily: 'Inter, sans-serif' }}>
                 {obra.ubicacion_texto}
               </p>
+            </div>
+
+            <div>
+              <div className="rounded-t-lg border border-border overflow-hidden" style={{ height: 160 }}>
+                <MapContainer
+                  key={obra.id}
+                  center={[obra.ubicacion_lat, obra.ubicacion_lng]}
+                  zoom={15}
+                  style={{ height: 160, width: '100%' }}
+                  dragging={false}
+                  scrollWheelZoom={false}
+                  doubleClickZoom={false}
+                  zoomControl={false}
+                  attributionControl={false}
+                  touchZoom={false}
+                >
+                  <TileLayer
+                    attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+                    url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+                  />
+                  <Marker position={[obra.ubicacion_lat, obra.ubicacion_lng]} icon={miniMapIcon} />
+                </MapContainer>
+              </div>
+              <button
+                onClick={() => window.open(`https://www.google.com/maps/dir/?api=1&destination=${obra.ubicacion_lat},${obra.ubicacion_lng}`, '_blank')}
+                className="w-full rounded-b-lg border border-t-0 border-border bg-muted hover:bg-accent p-2 flex items-center justify-center gap-2 text-xs transition-colors"
+                title="Abrir en Google Maps"
+              >
+                <ArrowSquareOut size={14} weight="bold" />
+                <span>Cómo llegar</span>
+              </button>
             </div>
 
             <div>

@@ -105,14 +105,12 @@ export function BeforeAfterSlider({ beforeImage, afterImage, altText, beforeDate
     <div className="space-y-1.5">
       <div 
         ref={containerRef}
-        className="relative w-full h-40 rounded-lg overflow-hidden border border-border select-none touch-none cursor-ew-resize"
-        onTouchMove={handleTouchMove}
+        className="relative w-full h-40 md:h-56 rounded-lg overflow-hidden border border-border select-none touch-none cursor-ew-resize"
         onPointerDown={(e) => {
-          if (e.target === e.currentTarget || (e.target as HTMLElement).tagName === 'IMG') {
-            handleMouseDown()
-            handleMove(e.clientX)
-          }
+          handleMouseDown()
+          handleMove(e.clientX)
         }}
+        onTouchMove={handleTouchMove}
       >
         <img
           src={afterImage}
@@ -208,9 +206,6 @@ export function BeforeAfterSlider({ beforeImage, afterImage, altText, beforeDate
             willChange: (isDragging || isInteracting) ? 'left' : 'auto'
           }}
           onPointerDown={handleMouseDown}
-          onPointerMove={handlePointerMove}
-          onPointerUp={handlePointerUp}
-          onPointerLeave={handlePointerUp}
         >
           <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-8 h-8 bg-primary rounded-full shadow-lg flex items-center justify-center">
             <div className="flex gap-0.5">

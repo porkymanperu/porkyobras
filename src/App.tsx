@@ -1,10 +1,13 @@
 import { useState, useEffect, lazy, Suspense } from 'react'
 import { Toaster } from 'sonner'
+import { List } from '@phosphor-icons/react'
 import { Header } from '@/components/Header'
 import { FilterBar } from '@/components/FilterBar'
 import { StatsBar } from '@/components/StatsBar'
 import { MapView } from '@/components/MapView'
 import { ShareFAB } from '@/components/ShareFAB'
+import { ObrasPanel } from '@/components/ObrasPanel'
+import { Button } from '@/components/ui/button'
 import { AdminPage } from '@/pages/AdminPage'
 import type { Obra, TipoObra } from '@/lib/types'
 
@@ -15,10 +18,11 @@ const ShareSheet = lazy(() => import('@/components/ShareSheet').then(m => ({ def
 function App() {
   const [currentPage, setCurrentPage] = useState<'map' | 'admin'>('map')
   const [obras, setObras] = useState<Obra[]>([])
-  const [selectedType, setSelectedType] = useState<TipoObra | 'todas'>('todas')
+  const [selectedType, setSelectedType] = useState<TipoObra | 'todas'>('mega_obras')
   const [selectedObra, setSelectedObra] = useState<Obra | null>(null)
   const [isDetailOpen, setIsDetailOpen] = useState(false)
   const [isShareSheetOpen, setIsShareSheetOpen] = useState(false)
+  const [isObrasPanelOpen, setIsObrasPanelOpen] = useState(false)
 
   // Check URL hash for admin page
   useEffect(() => {
@@ -54,6 +58,11 @@ function App() {
     }
   }
 
+  const handleObraPanelClick = (obra: Obra) => {
+    setSelectedObra(obra)
+    setIsDetailOpen(true)
+  }
+
   // Admin page only visible in development
   if (import.meta.env.DEV && currentPage === 'admin') {
     return <AdminPage />
@@ -78,6 +87,24 @@ function App() {
             onOpenChange={handleDetailClose}
           />
         </Suspense>
+
+        <ObrasPanel
+          obras={obrasData}
+          open={isObrasPanelOpen}
+          onOpenChange={setIsObrasPanelOpen}
+          onObraClick={handleObraPanelClick}
+        />
+
+        {!isObrasPanelOpen && (
+          <Button
+            onClick={() => setIsObrasPanelOpen(true)}
+            aria-label="Abrir panel de obras"
+            className="fixed bottom-[88px] left-4 z-[900] h-12 w-12 rounded-full shadow-lg hover:shadow-xl transition-all duration-200 bg-primary text-primary-foreground p-0 border-2 border-white"
+            size="icon"
+          >
+            <List size={26} weight="bold" />
+          </Button>
+        )}
 
         <ShareFAB onClick={() => setIsShareSheetOpen(true)} />
         

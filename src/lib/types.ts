@@ -6,7 +6,10 @@ export type TipoObra =
   | 'motos_policia'
   | 'centro_historico'
   | 'anulacion_peajes'
-  | 'infraestructura'
+  | 'infraestructura_lima_este'
+  | 'infraestructura_lima_sur'
+  | 'infraestructura_lima_norte'
+  | 'infraestructura_lima_centro'
 
 export type EstadoObra = 'adjudicado' | 'en_ejecucion' | 'ejecutado'
 
