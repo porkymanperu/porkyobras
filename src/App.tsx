@@ -1,6 +1,6 @@
 import { useState, useEffect, lazy, Suspense } from 'react'
 import { Toaster } from 'sonner'
-import { List } from '@phosphor-icons/react/dist/icons/List'
+import { List } from '@phosphor-icons/react'
 import { Header } from '@/components/Header'
 import { FilterBar } from '@/components/FilterBar'
 import { StatsBar } from '@/components/StatsBar'

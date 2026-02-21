@@ -1,5 +1,4 @@
-import { WhatsappLogo } from '@phosphor-icons/react/dist/icons/WhatsappLogo'
-import { Link as LinkIcon } from '@phosphor-icons/react/dist/icons/Link'
+import { WhatsappLogo, Link as LinkIcon } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetDescription } from '@/components/ui/sheet'
 import { toast } from 'sonner'

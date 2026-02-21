@@ -1,4 +1,4 @@
-import { WhatsappLogo } from '@phosphor-icons/react/dist/icons/WhatsappLogo'
+import { WhatsappLogo } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 
 interface ShareFABProps {

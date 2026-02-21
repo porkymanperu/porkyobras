@@ -3,7 +3,7 @@ import { Drawer, DrawerContent, DrawerHeader, DrawerTitle } from '@/components/u
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
 import { Input } from '@/components/ui/input'
-import { X } from '@phosphor-icons/react/dist/icons/X'
+import { X } from '@phosphor-icons/react'
 import type { Obra, TipoObra } from '@/lib/types'
 import { TIPO_OBRA_LABELS, ESTADO_LABELS, ESTADO_COLORS } from '@/lib/constants'
 
